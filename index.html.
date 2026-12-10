@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f7f5">
+<meta name="description" content="Somerset Search — a simple way to explore the web.">
+<title>Somerset Search</title>
+
+<style>
+:root {
+  --bg:#f5f7f5;
+  --card:#ffffff;
+  --text:#17251f;
+  --muted:#75817b;
+  --green:#176b50;
+  --green2:#10543e;
+  --border:#e1e8e3;
+  --soft:#e8f2ec;
+  --shadow:0 12px 40px rgba(25,55,40,.07);
+}
+[data-theme="dark"] {
+  --bg:#101815;
+  --card:#1b2621;
+  --text:#edf5ef;
+  --muted:#a0afa5;
+  --green:#78c9a0;
+  --green2:#9bd9b6;
+  --border:#34433a;
+  --soft:#263a2e;
+  --shadow:0 12px 40px rgba(0,0,0,.25);
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  display:flex;
+  flex-direction:column;
+  transition:.2s;
+}
+button,input {font:inherit}
+header {
+  height:76px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:18px;
+  font-weight:750;
+  letter-spacing:-.5px;
+}
+.logo {
+  width:37px;
+  height:37px;
+  border-radius:11px;
+  background:var(--green);
+  color:white;
+  display:grid;
+  place-items:center;
+  font-family:Georgia,serif;
+  font-size:25px;
+}
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  color:var(--muted);
+  font-size:13px;
+}
+.theme {
+  width:40px;
+  height:40px;
+  border:1px solid var(--border);
+  border-radius:50%;
+  background:var(--card);
+  color:var(--text);
+  cursor:pointer;
+  font-size:18px;
+}
+main {
+  width:min(720px,calc(100% - 36px));
+  margin:auto;
+  padding:105px 0 80px;
+  flex:1;
+  text-align:center;
+}
+.eyebrow {
+  color:var(--green);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+h1 {
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(44px,8vw,72px);
+  font-weight:500;
+  line-height:1.04;
+  letter-spacing:-3px;
+  margin:0;
+}
+h1 span {color:var(--green)}
+.subtitle {
+  color:var(--muted);
+  font-size:16px;
+  margin:20px 0 38px;
+}
+.search-box {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  height:65px;
+  padding:7px 8px 7px 20px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  box-shadow:var(--shadow);
+  transition:.2s;
+}
+.search-box:focus-within {
+  border-color:var(--green);
+  box-shadow:0 0 0 4px rgba(23,107,80,.12),var(--shadow);
+}
+.search-icon {
+  color:var(--muted);
+  font-size:24px;
+}
+.search-box input {
+  flex:1;
+  min-width:0;
+  height:100%;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:var(--text);
+  font-size:16px;
+}
+.search-box input::placeholder {color:#9aa69f}
+.search-button {
+  border:0;
+  border-radius:10px;
+  background:var(--green);
+  color:white;
+  font-weight:700;
+  padding:14px 23px;
+  cursor:pointer;
+}
+.search-button:hover {background:var(--green2)}
+.categories {
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:22px;
+}
+.category {
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--muted);
+  border-radius:30px;
+  padding:10px 15px;
+  cursor:pointer;
+  font-size:13px;
+}
+.category:hover {
+  background:var(--card);
+  border-color:var(--border);
+  color:var(--text);
+}
+.category.active {
+  background:var(--soft);
+  color:var(--green);
+  border-color:var(--border);
+  font-weight:700;
+}
+.divider {
+  height:1px;
+  background:var(--border);
+  margin:48px 0 23px;
+}
+.history {
+  text-align:left;
+}
+.history-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+.history-heading strong {
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.clear-history {
+  background:none;
+  border:0;
+  color:var(--muted);
+  font-size:12px;
+  cursor:pointer;
+}
+.clear-history:hover {color:var(--green)}
+.history-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+.history-item {
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--muted);
+  padding:9px 14px;
+  border-radius:25px;
+  cursor:pointer;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:13px;
+}
+.history-item:hover {
+  color:var(--green);
+  border-color:var(--green);
+}
+.empty {
+  color:var(--muted);
+  font-size:13px;
+}
+.disclaimer {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:36px;
+}
+footer {
+  border-top:1px solid var(--border);
+  padding:20px 6%;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-size:12px;
+}
+@media(max-width:550px) {
+  header {height:65px;padding:0 18px}
+  .header-right span {display:none}
+  main {padding:85px 0 65px}
+  h1 {letter-spacing:-2px}
+  .subtitle {font-size:14px}
+  .search-box {height:59px;padding-left:13px;gap:8px}
+  .search-box input {font-size:14px}
+  .search-button {padding:13px 15px}
+  .category {padding:9px 12px;font-size:12px}
+  footer {justify-content:center;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">S</div>
+    Somerset Search
+  </div>
+  <div class="header-right">
+    <span>A clearer way to explore the web.</span>
+    <button class="theme" id="themeButton" aria-label="Toggle dark mode">☾</button>
+  </div>
+</header>
+
+<main>
+  <div class="eyebrow">Search, made simple</div>
+
+  <h1>Find your next<br><span>something.</span></h1>
+
+  <p class="subtitle">
+    One search box. The whole web to explore.
+  </p>
+
+  <form class="search-box" id="searchForm">
+    <span class="search-icon">⌕</span>
+    <input
+      id="searchInput"
+      type="search"
+      placeholder="What are you looking for?"
+      autocomplete="off"
+      required
+      aria-label="Search the web"
+    >
+    <button class="search-button" type="submit">Search</button>
+  </form>
+
+  <div class="categories">
+    <button class="category active" data-mode="web">Web</button>
+    <button class="category" data-mode="isch">Images</button>
+    <button class="category" data-mode="vid">Videos</button>
+    <button class="category" data-mode="nws">News</button>
+    <button class="category" data-mode="maps">Maps</button>
+  </div>
+
+  <div class="divider"></div>
+
+  <section class="history">
+    <div class="history-heading">
+      <strong>Recent searches</strong>
+      <button class="clear-history" id="clearHistory">Clear history</button>
+    </div>
+    <div class="history-list" id="historyList">
+      <p class="empty">Your recent searches will appear here.</p>
+    </div>
+  </section>
+
+  <p class="disclaimer">
+    Search results provided by Google. Somerset Search is an independent search homepage.
+  </p>
+</main>
+
+<footer>
+  <span>© <span id="year"></span> Somerset Search</span>
+  <span>Simple by design. Built for the open web.</span>
+</footer>
+
+<script>
+const input = document.getElementById("searchInput");
+const form = document.getElementById("searchForm");
+const historyList = document.getElementById("historyList");
+const categories = document.querySelectorAll(".category");
+
+let currentMode = "web";
+
+function getHistory() {
+  try {
+    return JSON.parse(localStorage.getItem("somersetHistory") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveHistory(term) {
+  let history = getHistory();
+  history = history.filter(item => item.toLowerCase() !== term.toLowerCase());
+  history.unshift(term);
+  localStorage.setItem("somersetHistory", JSON.stringify(history.slice(0, 6)));
+  showHistory();
+}
+
+function showHistory() {
+  const history = getHistory();
+  historyList.innerHTML = "";
+
+  if (!history.length) {
+    historyList.innerHTML = '<p class="empty">Your recent searches will appear here.</p>';
+    return;
+  }
+
+  history.forEach(term => {
+    const button = document.createElement("button");
+    button.className = "history-item";
+    button.textContent = term;
+    button.type = "button";
+
+    button.addEventListener("click", () => {
+      input.value = term;
+      performSearch();
+    });
+
+    historyList.appendChild(button);
+  });
+}
+
+categories.forEach(button => {
+  button.addEventListener("click", () => {
+    currentMode = button.dataset.mode;
+
+    categories.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+
+    input.focus();
+  });
+});
+
+function performSearch() {
+  const term = input.value.trim();
+  if (!term) {
+    input.focus();
+    return;
+  }
+
+  saveHistory(term);
+
+  if (currentMode === "maps") {
+    window.location.href =
+      "https://www.google.com/maps/search/" + encodeURIComponent(term);
+    return;
+  }
+
+  let url = "https://www.google.com/search?q=" +
+    encodeURIComponent(term);
+
+  if (currentMode !== "web") {
+    url += "&tbm=" + currentMode;
+  }
+
+  window.location.href = url;
+}
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  performSearch();
+});
+
+document.getElementById("clearHistory").addEventListener("click", () => {
+  localStorage.removeItem("somersetHistory");
+  showHistory();
+});
+
+const themeButton = document.getElementById("themeButton");
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeButton.textContent = theme === "dark" ? "☀" : "☾";
+
+  try {
+    localStorage.setItem("somersetTheme", theme);
+  } catch {}
+}
+
+let savedTheme = "light";
+try {
+  savedTheme = localStorage.getItem("somersetTheme") || "light";
+} catch {}
+
+setTheme(savedTheme);
+
+themeButton.addEventListener("click", () => {
+  setTheme(
+    document.documentElement.dataset.theme === "dark"
+      ? "light"
+      : "dark"
+  );
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+showHistory();
+</script>
+
+</body>
+</html>
